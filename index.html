@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Game</title>
+  <style>
+    body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+    button { padding:10px 20px; margin:10px; font-size:16px; }
+  </style>
+</head>
+<body>
+
+<h1>Quiz Game</h1>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="score">Score: 0</p>
+
+<script>
+const quiz = [
+  { q: "2 + 2 = ?", a: ["3","4","5"], c: 1 },
+  { q: "Capital of France?", a: ["Berlin","Paris","Rome"], c: 1 }
+];
+
+let score = 0, i = 0;
+
+function load() {
+  const q = quiz[i];
+  document.getElementById("question").textContent = q.q;
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+  q.a.forEach((text, idx) => {
+    const btn = document.createElement("button");
+    btn.textContent = text;
+    btn.onclick = () => {
+      if (idx === q.c) score++;
+      document.getElementById("score").textContent = "Score: " + score;
+      i = (i + 1) % quiz.length;
+      load();
+    };
+    box.appendChild(btn);
+  });
+}
+load();
+</script>
+
+</body>
+</html>
